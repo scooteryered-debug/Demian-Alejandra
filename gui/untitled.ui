@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Fuente global */
+* {
+    font-family: &quot;Segoe UI&quot;, &quot;Montserrat&quot;, &quot;Roboto&quot;, sans-serif;
+    font-size: 18px;
+    color: #1a1a1a;
+}
+
+/* Ventana principal */
+QMainWindow {
+    background-color: #f5f7fa;
+}
+
+/* Barra de menú */
+QMenuBar {
+    background-color: #0d47a1; /* Azul profundo */
+    color: #ffffff;
+    padding: 6px;
+    border: none;
+}
+
+QMenuBar::item {
+    background: transparent;
+    padding: 8px 14px;
+    border-radius: 4px;
+}
+
+QMenuBar::item:selected {
+    background-color: #e53935; /* Rojo vibrante */
+    color: #ffffff;
+}
+
+/* Menú desplegable */
+QMenu {
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    padding: 6px;
+}
+
+QMenu::item {
+    padding: 8px 20px;
+    border-radius: 4px;
+}
+
+QMenu::item:selected {
+    background-color: #1976d2; /* Azul más claro */
+    color: #ffffff;
+}
+
+/* Acciones (QAction se refleja en QMenu items) */
+QMenu::separator {
+    height: 1px;
+    background: #e0e0e0;
+    margin: 6px 0;
+}
+
+/* Hover general más suave */
+QWidget:hover {
+    background-color: rgba(25, 118, 210, 0.05);
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget"/>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>800</width>
+     <height>54</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuEjercicios">
+    <property name="title">
+     <string>Ejercicios</string>
+    </property>
+    <addaction name="actionPSP_1"/>
+    <addaction name="actionPSP_2"/>
+    <addaction name="actionSalir"/>
+   </widget>
+   <addaction name="menuEjercicios"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionPSP_1">
+   <property name="text">
+    <string>PSP 1</string>
+   </property>
+  </action>
+  <action name="actionPSP_2">
+   <property name="text">
+    <string>PSP 2</string>
+   </property>
+  </action>
+  <action name="actionSalir">
+   <property name="text">
+    <string>Salir</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
