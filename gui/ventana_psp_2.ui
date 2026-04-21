@@ -6,187 +6,196 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>500</width>
-    <height>400</height>
+    <width>645</width>
+    <height>475</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Ejercicio PSP 2 - Regla de Simpson</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">/* Fuente global */
-* {
-    font-family: &quot;Segoe UI&quot;, &quot;Montserrat&quot;, &quot;Roboto&quot;, sans-serif;
-    font-size: 18px;
-    color: #1a1a1a;
+   <string notr="true">/* ===== VENTANAS SECUNDARIAS ===== */
+QDialog, QWidget {
+    background-color: #020617; /* fondo profundo */
+    color: #E2E8F0;
+    font-size: 18pt;
+    font-family: &quot;Segoe UI&quot;, &quot;Inter&quot;, sans-serif;
+    border-radius: 12px;
 }
 
-/* Ventana principal */
-QMainWindow {
-    background-color: #f5f7fa;
+/* ===== CONTENEDORES ===== */
+QFrame {
+    background-color: #1E293B;
+    border-radius: 12px;
+    border: 1px solid #334155;
 }
 
-/* Barra de menú */
-QMenuBar {
-    background-color: #0d47a1; /* Azul profundo */
-    color: #ffffff;
-    padding: 6px;
+/* ===== LABELS ===== */
+QLabel {
+    color: #E2E8F0;
+}
+
+/* ===== INPUTS ===== */
+QLineEdit, QTextEdit, QComboBox {
+    background-color: #0F172A;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    padding: 8px;
+    color: #E2E8F0;
+}
+
+QLineEdit:focus, QTextEdit:focus, QComboBox:focus {
+    border: 2px solid #3B82F6; /* azul activo */
+}
+
+/* ===== BOTONES ===== */
+QPushButton {
+    background-color: #3B82F6;
+    color: white;
+    border-radius: 10px;
+    padding: 10px 18px;
     border: none;
 }
 
-QMenuBar::item {
+QPushButton:hover {
+    background-color: #2563EB;
+}
+
+QPushButton:pressed {
+    background-color: #1D4ED8;
+}
+
+/* Botón rojo */
+QPushButton#secondary {
+    background-color: #EF4444;
+}
+
+QPushButton#secondary:hover {
+    background-color: #DC2626;
+}
+
+/* Botón neutro */
+QPushButton#neutral {
+    background-color: #334155;
+}
+
+QPushButton#neutral:hover {
+    background-color: #475569;
+}
+
+/* ===== SCROLL ===== */
+QScrollBar:vertical {
+    background: #020617;
+    width: 10px;
+}
+
+QScrollBar::handle:vertical {
+    background: #3B82F6;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #EF4444;
+}
+
+/* ===== CHECKBOX ===== */
+QCheckBox {
+    spacing: 8px;
+}
+
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+}
+
+QCheckBox::indicator:unchecked {
+    border: 2px solid #334155;
     background: transparent;
-    padding: 8px 14px;
     border-radius: 4px;
 }
 
-QMenuBar::item:selected {
-    background-color: #e53935; /* Rojo vibrante */
-    color: #ffffff;
+QCheckBox::indicator:checked {
+    background-color: #3B82F6;
+    border: 2px solid #3B82F6;
 }
 
-/* Menú desplegable */
-QMenu {
-    background-color: #ffffff;
-    border: 1px solid #dcdcdc;
+/* ===== TOOLTIP ===== */
+QToolTip {
+    background-color: #1E293B;
+    color: #E2E8F0;
+    border: 1px solid #3B82F6;
     padding: 6px;
-}
-
-QMenu::item {
-    padding: 8px 20px;
-    border-radius: 4px;
-}
-
-QMenu::item:selected {
-    background-color: #1976d2; /* Azul más claro */
-    color: #ffffff;
-}
-
-/* Acciones (QAction se refleja en QMenu items) */
-QMenu::separator {
-    height: 1px;
-    background: #e0e0e0;
-    margin: 6px 0;
-}
-
-/* Hover general más suave */
-QWidget:hover {
-    background-color: rgba(25, 118, 210, 0.05);
+    border-radius: 6px;
 }</string>
   </property>
-  <widget class="QLabel" name="label">
+  <widget class="QWidget" name="layoutWidget">
    <property name="geometry">
     <rect>
      <x>30</x>
      <y>30</y>
-     <width>151</width>
-     <height>21</height>
+     <width>591</width>
+     <height>401</height>
     </rect>
    </property>
-   <property name="text">
-    <string>Grados de libertad (dof):</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="edit_dof">
-   <property name="geometry">
-    <rect>
-     <x>200</x>
-     <y>27</y>
-     <width>113</width>
-     <height>24</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLabel" name="label_2">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>70</y>
-     <width>151</width>
-     <height>21</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Valor de x:</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="edit_x">
-   <property name="geometry">
-    <rect>
-     <x>200</x>
-     <y>67</y>
-     <width>113</width>
-     <height>24</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLabel" name="label_3">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>110</y>
-     <width>151</width>
-     <height>21</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Número de segmentos:</string>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="edit_num_seg">
-   <property name="geometry">
-    <rect>
-     <x>200</x>
-     <y>107</y>
-     <width>113</width>
-     <height>24</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="boton_calcular">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>160</y>
-     <width>281</width>
-     <height>41</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Calcular</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="label_4">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>230</y>
-     <width>101</width>
-     <height>21</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <family>Segoe UI,Montserrat,Roboto,sans-serif</family>
-     <pointsize>-1</pointsize>
-    </font>
-   </property>
-   <property name="text">
-    <string>Resultado:</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="label_resultado">
-   <property name="geometry">
-    <rect>
-     <x>140</x>
-     <y>230</y>
-     <width>201</width>
-     <height>21</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>0.000000000</string>
-   </property>
+   <layout class="QGridLayout" name="gridLayout">
+    <item row="0" column="0" colspan="2">
+     <widget class="QLabel" name="label">
+      <property name="text">
+       <string>Grados de libertad (dof):</string>
+      </property>
+     </widget>
+    </item>
+    <item row="0" column="2">
+     <widget class="QLineEdit" name="edit_dof"/>
+    </item>
+    <item row="1" column="0" colspan="2">
+     <widget class="QLabel" name="label_2">
+      <property name="text">
+       <string>Valor de x:</string>
+      </property>
+     </widget>
+    </item>
+    <item row="1" column="2">
+     <widget class="QLineEdit" name="edit_x"/>
+    </item>
+    <item row="2" column="0" colspan="2">
+     <widget class="QLabel" name="label_3">
+      <property name="text">
+       <string>Número de segmentos:</string>
+      </property>
+     </widget>
+    </item>
+    <item row="2" column="2">
+     <widget class="QLineEdit" name="edit_num_seg"/>
+    </item>
+    <item row="3" column="0" colspan="3">
+     <widget class="QPushButton" name="boton_calcular">
+      <property name="text">
+       <string>Calcular</string>
+      </property>
+     </widget>
+    </item>
+    <item row="4" column="0">
+     <widget class="QLabel" name="label_4">
+      <property name="font">
+       <font>
+        <family>Segoe UI,Inter,sans-serif</family>
+        <pointsize>18</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Resultado:</string>
+      </property>
+     </widget>
+    </item>
+    <item row="4" column="1" colspan="2">
+     <widget class="QLabel" name="label_resultado">
+      <property name="text">
+       <string>0.000000000</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
   </widget>
  </widget>
  <resources/>
