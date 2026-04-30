@@ -161,6 +161,8 @@ QToolTip {
     </property>
     <addaction name="actionPSP_1"/>
     <addaction name="actionPSP_2"/>
+    <addaction name="actionPSP_3"/>
+    <addaction name="actionPSP_4"/>
     <addaction name="actionSalir"/>
    </widget>
    <addaction name="menuEjercicios"/>
@@ -174,6 +176,16 @@ QToolTip {
   <action name="actionPSP_2">
    <property name="text">
     <string>PSP 2</string>
+   </property>
+  </action>
+  <action name="actionPSP_3">
+   <property name="text">
+    <string>PSP 3</string>
+   </property>
+  </action>
+  <action name="actionPSP_4">
+   <property name="text">
+    <string>PSP 4</string>
    </property>
   </action>
   <action name="actionSalir">
